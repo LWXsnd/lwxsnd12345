@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>红色足迹 - 武汉铁路职业技术学院三下乡团队</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #c7000b;
+            --primary-dark: #8a0000;
+            --secondary-color: #d4af37;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --gray-color: #6c757d;
+            --section-padding: 80px 0;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* 导航栏样式 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(199, 0, 11, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+        
+        .navbar.scrolled {
+            background-color: rgba(199, 0, 11, 0.98);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .logo-text span {
+            color: var(--secondary-color);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .mobile-toggle {
+            display: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* 英雄区域样式 */
+       .hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://img.cdn1.vip/i/68e3490044812_1759725824.webp') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 10px;
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+        }
+        
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary-color);
+        }
+        
+        /* 部分标题样式 */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* 探索县域部分 */
+        .counties {
+            padding: var(--section-padding);
+            background-color: #fff;
+        }
+        
+        .counties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .county-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+        
+        .county-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .county-card:hover .card-img img {
+            transform: scale(1.1);
+        }
+        
+        .card-content {
+            padding: 20px;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+        }
+        
+        .card-text {
+            color: var(--gray-color);
+            margin-bottom: 15px;
+        }
+        
+        /* 时间线部分 */
+        .timeline {
+            padding: var(--section-padding);
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .timeline-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--primary-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 20px 40px;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .timeline-content::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border: 4px solid var(--primary-color);
+            border-radius: 50%;
+            top: 20px;
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            right: -52px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::after {
+            left: -52px;
+        }
+        
+        .timeline-date {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        /* 团队介绍部分 */
+        .team {
+            padding: var(--section-padding);
+            background-color: white;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .team-member {
+            text-align: center;
+        }
+        
+        .member-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 20px;
+            border: 3px solid var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .member-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .member-name {
+            font-size: 1.3rem;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+        
+        .member-role {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        /* 成果展示部分 */
+        .achievements {
+            padding: var(--section-padding);
+            background-color: #f8f9fa;
+        }
+        
+        .achievement-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .achievement-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+        
+        .achievement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .achievement-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .achievement-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .achievement-card:hover .achievement-img img {
+            transform: scale(1.1);
+        }
+        
+        .achievement-content {
+            padding: 20px;
+        }
+        
+        .achievement-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+            min-height: 60px;
+        }
+        
+        .achievement-text {
+            color: var(--gray-color);
+            margin-bottom: 15px;
+        }
+        
+        /* 详细成果展示部分 */
+        .detail-section {
+            padding: 80px 0;
+            background-color: white;
+            display: none; /* 默认隐藏详细内容 */
+        }
+        
+        .detail-section.active {
+            display: block; /* 激活时显示 */
+        }
+        
+        .detail-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .detail-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .detail-title {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+        
+        .detail-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray-color);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .detail-content {
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .detail-content h3 {
+            color: var(--primary-dark);
+            margin: 30px 0 15px;
+            border-left: 4px solid var(--primary-color);
+            padding-left: 15px;
+        }
+        
+        .detail-content h4 {
+            color: var(--primary-color);
+            margin: 20px 0 10px;
+        }
+        
+        .detail-content p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        
+        .detail-content ul {
+            margin-bottom: 20px;
+            padding-left: 20px;
+        }
+        
+        .detail-content li {
+            margin-bottom: 10px;
+        }
+        
+        .detail-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .gallery-item {
+            height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            margin-top: 30px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .back-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+        
+        /* 页脚样式 */
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-links i {
+            width: 20px;
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .timeline-container::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+                left: 0 !important;
+            }
+            
+            .timeline-item:nth-child(even) .timeline-content::after {
+                left: 15px;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content::after {
+                left: 15px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                flex-direction: column;
+                background-color: var(--primary-color);
+                width: 100%;
+                text-align: center;
+                transition: var(--transition);
+                padding: 20px 0;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .detail-title {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                display: block;
+                margin: 15px auto;
+                width: 80%;
+            }
+        }
+
+        /* 新增图片注释样式 */
+        .image-note {
+            text-align: center;
+            margin-top: 8px;
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+            line-height: 1.4;
+            padding: 0 5px;
+        }
+        
+        /* 调整图片容器以适应注释 */
+        .gallery-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .image-note {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <div class="logo-text">红色<span>足迹</span></div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#counties">探索县域</a></li>
+                <li><a href="#timeline">历程回顾</a></li>
+                <li><a href="#team">团队成员</a></li>
+                <li><a href="#achievements">成果展示</a></li>
+                <li><a href="#contact">联系我们</a></li>
+            </ul>
+            <div class="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">追寻红色记忆，传承革命精神</h1>
+            <p class="hero-subtitle">武汉铁路职业技术学院三下乡团队八个县市红色文化探索成果展示</p>
+            <div class="hero-buttons">
+                <a href="#counties" class="btn">探索红色足迹</a>
+                <a href="#achievements" class="btn btn-outline">查看成果展示</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 探索县域部分 -->
+    <section class="counties" id="counties">
+        <div class="container">
+            <div class="section-title">
+                <h2>八个县市红色探索</h2>
+            </div>
+            <div class="counties-grid">
+                <!-- 县域卡片 1 -->
+                <div class="county-card" onclick="showDetail('xuancheng')">
+                    <div class="card-img">
+                        <img src="https://img.cdn1.vip/i/68e3490fd80a9_1759725839.webp" alt="革命老区">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">云南省宣威市</h3>
+                        <p class="card-text">宣威是红军长征经过的地方，有丰富的红色革命历史资源。</p>
+                    </div>
+                </div>
+                
+                <!-- 县域卡片 2-->
+                <div class="county-card" onclick="showDetail('wulumuqi')">
+                    <div class="card-img">
+                        <img src="https://img.cdn1.vip/i/68e349262b5e6_1759725862.webp" alt="革命老区">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">新疆乌鲁木齐市</h3>
+                        <p class="card-text">乌鲁木齐拥有丰富的红色旅游资源，是新疆红色文化的中心。</p>
+                    </div>
+                </div>
+                
+                <!-- 县域卡片 3 -->
+                <div class="county-card" onclick="showDetail('lushan')">
+                    <div class="card-img">
+                        <img src="https://img.cdn1.vip/i/68e34aac9a85c_1759726252.webp" alt="革命老区">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">河南省鲁山县</h3>
+                        <p class="card-text">鲁山县是豫西革命根据地的重要组成部分，具有光荣革命传统。</p>
+                    </div>
+                </div>
+                
+                <!-- 县域卡片 4-->
+                <div class="county-card" onclick="showDetail('dawu')">
+                    <div class="card-img">
+                        <img src="https://img.cdn1.vip/i/68e34ab63dab2_1759726262.webp" alt="革命老区">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">湖北大悟县</h3>
+                        <p class="card-text">大悟是著名的革命老区，鄂豫皖革命根据地的核心区域之一。</p>
+                    </div>
+                </div>
+                
+                <!-- 县域卡片 5 -->
+                <div class="county-card" onclick="showDetail('ningshan')">
+                    <div class="card-img">
+                        <img src="https://img.cdn1.vip/i/68e34bd1d2fe5_1759726545.jpg" alt="革命老区">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">陕西省安康市宁陕县</h3>
+                        <p class="card-text">宁陕是陕南革命根据地的重要组成部分，有着丰富的革命历史遗迹。</p>
+                    </div>
+                </div>
+                
+                <!-- 县域卡片 6-->
+                <div class="county-card" onclick="showDetail('luotian')">
+                    <div class="card-img">
+                        <img src="https://img.cdn1.vip/i/68e34b5665ab2_1759726422.webp" alt="革命老区">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">湖北省罗田县</h3>
+                        <p class="card-text">罗田是鄂豫皖革命根据地的重要组成部分，有着光荣的革命传统。</p>
+                    </div>
+                </div>
+                
+                <!-- 县域卡片 7 -->
+                <div class="county-card" onclick="showDetail('shajiabang')">
+                    <div class="card-img">
+                        <img src="https://img.cdn1.vip/i/68e34b14a9fa7_1759726356.webp" alt="革命老区">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">江苏省沙家浜镇</h3>
+                        <p class="card-text">沙家浜是著名的革命历史纪念地，以抗日战争时期的"沙家浜"故事闻名。</p>
+                    </div>
+                </div>
+                
+                <!-- 县域卡片 8 -->
+                <div class="county-card" onclick="showDetail('pingding')">
+                    <div class="card-img">
+                        <img src="https://img.cdn1.vip/i/68e34be9ef03c_1759726569.jpg" alt="革命老区">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">山西省平定县</h3>
+                        <p class="card-text">平定县是晋察冀革命根据地的重要组成部分，有着丰富的红色资源。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 时间线部分 -->
+    <section class="timeline" id="timeline">
+        <div class="container">
+            <div class="section-title">
+                <h2>探索历程回顾</h2>
+            </div>
+            <div class="timeline-container">
+                <!-- 时间线项目 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2025年7月1日</div>
+                        <h3>开展线上会议</h3>
+                        <p>“红色足迹”探寻团全体成员于线上召开了暑期三下乡社会实践筹备会议。会议核心聚焦于麼续红色血脉、追寻革命初心，深入确定了以“追寻家乡红色印记，传承伟大建党精神”为核心的活动主题与任务。围绕这一鲜明的红色主线，团队细致规划了实践日程，并依据成员专长进行了精准分工（红色资源深度挖掘、红色历程影像纪实、红色文献系统梳理等）。为确保实践过程安全、顺利，团队高度重视并制定了翔实的安全预案（涵盖防暑降温、交通安全及高效紧急联络机制），为重走红色之路保驾护航。</p>
+                    </div>
+                </div>
+                
+                <!-- 时间线项目 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2025年7月2日</div>
+                        <h3>预调研与落实</h3>
+                        <p>“红色足迹”探寻团全体成员高效落实实践计划，深入各自家乡开展红色资源预调研工作。团队成员依托线上资源，系统性地对家乡的革命遗址、烈士故居、纪念馆、重要历史事件发生地等红色坐标进行了地毯式摸排与初步筛选。</p>
+                    </div>
+                </div>
+                
+                <!-- 时间线项目 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2025年7月3日-6日</div>
+                        <h3>实地调研</h3>
+                        <p>团队成员分批依次到实地探寻。“红色足迹”探寻团成员分赴各地，以“脚步丈量烽火路，初心叩问英雄魂”为行动纲领，在虎头山烈士陵园，沙家浜革命历史纪念馆、八路军驻新疆办事处纪念馆、中原突围纪念馆及陕南人民抗日第一军军部旧址，江口烈士陵园等地开展深度实地调研。团队成员通过沉浸式重走红色热土、零距离触摸历史遗存，将文献中的革命叙事转化为鲜活的精神共振，深刻践行“体悟式传承”的核心任务</p>
+                    </div>
+                </div>
+                                
+                <!-- 时间线项目 4 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2025年7月7日</div>
+                        <h3>网页建成</h3>
+                        <p>“红色足迹”探寻团成员推进工作，开展线上会议，将团队成果投入团队网页，确认内容准确性并完成细节优化。全体成员以对历史细节的敬畏之心完成该网页内容制作，确保红色精神传播的严谨性，为成果展示提供坚实保障。在七七事变周年之际，建成该网页，追忆革命历史，缅怀英烈。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- 团队介绍部分 -->
+    <section class="team" id="team">
+        <div class="container">
+            <div class="section-title">
+                <h2>团队成员</h2>
+            </div>
+            <div class="team-grid">
+                <!-- 团队成员 1 -->
+                <div class="team-member">
+                    <div class="member-img">
+                        <img src="https://img.cdn1.vip/i/68e34945f2c2d_1759725893.webp" alt="团队成员">
+                    </div>
+                    <h3 class="member-name">李紊萱</h3>
+                    <p>铁道工程学院24级</p>
+                </div>
+                
+                <!-- 团队成员 2 -->
+                <div class="team-member">
+                    <div class="member-img">
+                        <img src="https://img.cdn1.vip/i/68e3483e9c514_1759725630.webp" alt="团队成员">
+                    </div>
+                    <h3 class="member-name">马奔</h3>
+                    <p>铁道工程学院24级</p>
+                </div>
+                
+                <!-- 团队成员 3 -->
+                <div class="team-member">
+                    <div class="member-img">
+                        <img src="https://img.cdn1.vip/i/68e3493b14e74_1759725883.webp" alt="团队成员">
+                    </div>
+                    <h3 class="member-name">苏绍杰</h3>
+                    <p>铁道工程学院24级</p>
+                </div>
+                
+                <!-- 团队成员 4 -->
+                <div class="team-member">
+                    <div class="member-img">
+                        <img src="https://img.cdn1.vip/i/68e3494a2d7fe_1759725898.webp" alt="团队成员">
+                    </div>
+                    <h3 class="member-name">郑琦远</h3>
+                    <p>铁道工程学院24级</p>
+                </div>
+                
+                <!-- 团队成员 5 -->
+                <div class="team-member">
+                    <div class="member-img">
+                        <img src="https://img.cdn1.vip/i/68e34961ceef7_1759725921.jpg" alt="团队成员">
+                    </div>
+                    <h3 class="member-name">方远杨</h3>
+                    <p>铁道工程学院24级</p>
+                </div>
+                
+                <!-- 团队成员 6 -->
+                <div class="team-member">
+                    <div class="member-img">
+                        <img src="https://img.cdn1.vip/i/68e34947a09b2_1759725895.webp" alt="团队成员">
+                    </div>
+                    <h3 class="member-name">伊斯坎代尔</h3>
+                    <p>铁道工程学院24级</p>
+                </div>
+                
+                <!-- 团队成员 7 -->
+                <div class="team-member">
+                    <div class="member-img">
+                        <img src="https://img.cdn1.vip/i/68e34a1029691_1759726096.webp" alt="团队成员">
+                    </div>
+                    <h3 class="member-name">孙文超</h3>
+                    <p>铁道工程学院24级</p>
+                </div>
+                
+                <!-- 团队成员 8 -->
+                <div class="team-member">
+                    <div class="member-img">
+                        <img src="https://img.cdn1.vip/i/68e349410379a_1759725889.webp" alt="团队成员">
+                    </div>
+                    <h3 class="member-name">沈鑫</h3>
+                    <p>铁道工程学院24级</p>
+                </div>
+                
+                <!-- 团队成员 9 -->
+                <div class="team-member">
+                    <div class="member-img">
+                        <img src="https://img.cdn1.vip/i/68e34938d805e_1759725880.webp" alt="团队成员">
+                    </div>
+                    <h3 class="member-name">王旭昇</h3>
+                    <p>铁道工程学院24级</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 成果展示部分 -->
+    <section class="achievements" id="achievements">
+        <div class="container">
+            <div class="section-title">
+                <h2>成果展示</h2>
+            </div>
+            <div class="achievement-container">
+                <!-- 成果展示 1 -->
+                <div class="achievement-card">
+                    <div class="achievement-img">
+                        <img src="https://img.cdn1.vip/i/68e34c0ac341f_1759726602.webp"  alt="成果展示">
+                    </div>
+                    <div class="achievement-content">
+                        <h3 class="achievement-title">宣威虎头山红军烈士陵园</h3>
+                        <p class="achievement-text">乌蒙回旋鏖战地，红军精神昭千秋</p>
+                        <a href="javascript:showDetail('xuancheng')" class="btn">查看详情</a>
+                    </div>
+                </div>
+                 
+                <!-- 成果展示 2 -->
+                <div class="achievement-card">
+                    <div class="achievement-img">
+                        <img src="https://img.cdn1.vip/i/68e34c1d626ae_1759726621.webp"  alt="成果展示">
+                    </div>
+                    <div class="achievement-content">
+                        <h3 class="achievement-title">八路军驻新疆办事处纪念馆</h3>
+                        <p class="achievement-text">丝路红驿 统战丰碑</p>
+                        <a href="javascript:showDetail('wulumuqi')" class="btn">查看详情</a>
+                    </div>
+                </div>
+                
+                <!-- 成果展示 3 -->
+                <div class="achievement-card">
+                    <div class="achievement-img">
+                        <img src="https://img.cdn1.vip/i/68e34c3523e44_1759726645.webp" alt="成果展示">
+                    </div>
+                    <div class="achievement-content">
+                        <h3 class="achievement-title">豫西革命纪念馆</h3>
+                        <p class="achievement-text">鲁山邓小平旧居与革命历史</p>
+                        <a href="javascript:showDetail('lushan')" class="btn">查看详情</a>
+                    </div>
+                </div>
+                
+                <!-- 成果展示 4 -->
+                <div class="achievement-card">
+                    <div class="achievement-img">
+                        <img src="https://img.cdn1.vip/i/68e34c526e00d_1759726674.webp" alt="成果展示">
+                    </div>
+                    <div class="achievement-content">
+                        <h3 class="achievement-title">大悟县鄂豫皖革命精神</h3>
+                        <p class="achievement-text">鄂豫皖赤都 铁血大别山</p>
+                        <a href="javascript:showDetail('dawu')" class="btn">查看详情</a>
+                    </div>
+                </div>
+                
+                <!-- 成果展示 5 -->
+                <div class="achievement-card">
+                    <div class="achievement-img">
+                        <img src="https://img.cdn1.vip/i/68e34cb7675a1_1759726775.jpg" alt="成果展示">
+                    </div>
+                    <div class="achievement-content">
+                        <h3 class="achievement-title">江口烈士陵园</h3>
+                        <p class="achievement-text">秦岭泣血铭忠骨 中原突围铸丰碑</p>
+                        <a href="javascript:showDetail('ningshan')" class="btn">查看详情</a>
+                    </div>
+                </div>
+                
+                <!-- 成果展示 6 -->
+                <div class="achievement-card">
+                    <div class="achievement-img">
+                        <img src="https://img.cdn1.vip/i/68e34d6a8b486_1759726954.jpg" alt="成果展示">
+                    </div>
+                    <div class="achievement-content">
+                        <h3 class="achievement-title">胜利烈士陵园</h3>
+                        <p class="achievement-text">罗田革命圣地，鄂豫皖精神丰碑</p>
+                        <a href="javascript:showDetail('luotian')" class="btn">查看详情</a>
+                    </div>
+                </div>
+                
+                <!-- 成果展示 7 -->
+                <div class="achievement-card">
+                    <div class="achievement-img">
+                        <img src="https://img.cdn1.vip/i/68e34d86f09ea_1759726982.webp" alt="成果展示">
+                    </div>
+                    <div class="achievement-content">
+                        <h3 class="achievement-title">沙家浜革命历史</h3>
+                        <p class="achievement-text">芦苇荡中的抗战传奇</p>
+                        <a href="javascript:showDetail('shajiabang')" class="btn">查看详情</a>
+                    </div>
+                </div>
+                
+                <!-- 成果展示 8 -->
+                <div class="achievement-card">
+                    <div class="achievement-img">
+                        <img src="https://img.cdn1.vip/i/68e34daa847f6_1759727018.webp" alt="成果展示">
+                    </div>
+                    <div class="achievement-content">
+                        <h3 class="achievement-title">平定县红色资源</h3>
+                        <p class="achievement-text">七亘大捷与晋东革命历史</p>
+                        <a href="javascript:showDetail('pingding')" class="btn">查看详情</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 宣威市详细成果展示 -->
+    <section id="xuancheng" class="detail-section">
+        <div class="detail-container">
+            <div class="detail-header">
+                <h2 class="detail-title">宣威虎头山红军烈士陵园</h2>
+                <p class="detail-subtitle">乌蒙回旋鏖战地，红军精神昭千秋</p>
+            </div>
+            
+            <div class="detail-content">
+                <h3>重要的历史地位</h3>
+                <p>虎头山红军烈士陵园坐落在云南省宣威市来宾街道虎头山社区，是中国工农红军第二、六军团长征途中重要战斗——虎头山战斗的主要发生地和纪念地。这场发生在1936年的激烈战斗，是红军乌蒙山回旋战中的关键一役，展现了红军英勇顽强、不畏牺牲的革命精神，在红二方面军（由红二、六军团组成）长征史上写下了悲壮而光辉的一页。</p>
+                
+                <h4>乌蒙回旋的关键节点：</h4>
+                <p>1935年11月，红二、六军团在贺龙、任弼时、萧克、王震等率领下开始长征。1936年3月，为摆脱国民党军的围追堵截，红军在云南东北部的乌蒙山区进行了艰苦卓绝、历时近一个月的千里回旋作战。虎头山战斗（1936年3月23日）是这次回旋战中规模最大、最为惨烈的一场战斗。</p>
+                
+                <h4>以少抗多的英勇阻击：</h4>
+                <p>面对数倍于己、装备精良的国民党中央军（郭汝栋纵队、樊崧甫纵队、郝梦龄纵队、李觉纵队等部）和地方滇军的围攻，红二、六军团将士依托虎头山一带的有利地形，浴血奋战一整天，成功阻击了敌军，掩护了主力部队的战略转移，粉碎了敌人企图将红军围歼于宣威、威宁一带的阴谋。</p>
+                
+                <h4>将星指挥的战场：</h4>
+                <p>贺龙、任弼时、萧克、王震等红军高级将领亲临前线指挥战斗，他们的军事才能和坚定意志在此役中得到充分体现。</p>
+                
+               <div class="detail-gallery">
+                    <div class="gallery-item">
+                        <img src="https://img.cdn1.vip/i/68e34dd86476d_1759727064.webp" alt="宣威市革命历史" onclick="openImageViewer('images/XW1.jpeg')">
+                        <div class="image-note">图1：红六军团部分领导人合影：一排左三为王震，左五为肖克</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://img.cdn1.vip/i/68e34ddebeed8_1759727070.jpeg" alt="宣威市革命历史" onclick="openImageViewer('images/XW2.jpeg')">
+                        <div class="image-note">图2： 原全国政协副主席、曾任红六军团秘书长王恩茂悼念虎头山红军烈士后题</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://img.cdn1.vip/i/68e34de32b018_1759727075.jpeg" alt="宣威市革命历史" onclick="openImageViewer('images/XW.3jpeg')">
+                        <div class="image-note">图3： 红军路线图</div>
+                    </div>
+                </div>
+                
+                <h3>陵园主要组成部分</h3>
+                <p>陵园始建于1984年，1987年、2002年、2009年多次扩建修缮，现已成为集纪念、教育、瞻仰于一体的红色圣地：</p>
+                
+                <h4>纪念广场与主碑区</h4>
+                <p>巍峨红军烈士纪念碑矗立于陵园最高处，高约12.1米，象征红军长征精神永放光芒。碑体庄严肃穆，正面镌刻着由原红六军团老战士、开国中将余秋里同志题写的"红军烈士永垂不朽"八个遒劲大字。</p>
+                <p>大型浮雕墙环绕纪念碑基座或位于广场显著位置，以恢弘的艺术手法生动再现了当年红军长征过宣威、虎头山激战、军民鱼水情深等历史场景。</p>
+                
+                <h4>红军烈士墓区</h4>
+                <p>集中安葬区安葬着在虎头山战斗中牺牲的300余位红军指战员的遗骸（部分为合葬墓）。墓碑排列整齐，绿树掩映，气氛庄严肃穆，供后人凭吊。</p>
+                <p>无名烈士墓专门纪念那些未能留下姓名的红军英烈，体现对所有牺牲者的崇高敬意。</p>
+                
+                <h4>红军烈士纪念馆（陈列室）</h4>
+                <p>馆内通过丰富的历史文物、珍贵的文献资料、详实的图片图表、逼真的场景复原和现代化的多媒体展示，系统地介绍了红二、六军团长征过云南、乌蒙山回旋战（重点突出虎头山战斗）的历程、战略意义、英雄事迹以及宣威人民支援红军的感人故事。</p>
+                <p>陈列有红军使用过的武器、生活用品、宣传品、遗留的货币（银元、铜币）、医疗器械、马灯等数百件珍贵革命文物，无声地诉说着那段峥嵘岁月。</p>
+                
+                <h3>铭记悲壮的牺牲</h3>
+                <p>虎头山战斗是红二、六军团长征途中损失最为惨重的一仗之一：1935年11月，中国工农红军二、六军团从湖南桑植出发开始长征，点燃了黔西地区的革命烈火。继而甩开敌人，回旋于千里乌蒙山，准备创建滇黔边根据地，继续坚持江南斗争。1936年3月20日进入宣威县境，23日，以有准备的进攻战，在宣威虎头山一带，与前堵后追的国民党中央军、滇军激战竟日。面对数倍于我之敌，红军勇猛顽强，主动出击，反复冲杀，予敌以重大杀伤，毙俘敌近千人。由于敌人大量增援，战场形势突变，是日夜红军主动撤出战斗，挥戈东指。在这次战斗中，红军二军团四师十二团团长钟子廷、十一团政委黄文榜，六军团十六师组织科长唐辉，十七师五十团政委段兴寿及师组织科长罗辉等300余位红军指战员壮烈牺牲。虎头山战斗是红二、六军团长征途中规模较大而且比较激烈的一次战斗。红军烈士的鲜血浇灌了宣威的土地，红军英勇战斗的革命精神给宣威各族人民留下了深远的影响</p>
+                
+                <h4>血染虎头山：</h4>
+                <p>1936年3月23日，在长达一整天的激烈鏖战中，红军指战员面对数倍于己、装备精良的敌军，英勇无畏，反复冲杀，予敌重创（毙伤敌军近400人），但自身也付出了300余名优秀指战员壮烈牺牲的巨大代价。其中许多是经历过湘鄂川黔根据地斗争的老战士和优秀的指挥员。</p>
+                
+                <h4>英名不朽：</h4>
+                <p>牺牲的烈士中，包括多位团、营、连级干部。他们的名字和事迹（已知的）被镌刻在纪念馆或纪念碑上，永远被后人铭记。更多的烈士则长眠于此，成为无名英雄。为缅怀先烈，发扬革命传统，教育子孙后代，虎头山红军烈士陵园于1979年5月1日竣工，形成由塔、墓、陈列室等为主体的建筑群，成为乌蒙山区重要的革命传统教育基地。虎头山红军烈士陵园为云南省重点烈士纪念建筑物保护单位、云南省爱国主义教育基地。2009年3月，被国务院批准为全国重点烈士纪念建筑物保护单位。</p>
+            </div>
+            
+            <div class="back-btn" onclick="hideAllDetails()">返回成果展示</div>
+        </div>
+    </section>
+    
+    <!-- 乌鲁木齐市详细成果展示 -->
+    <section id="wulumuqi" class="detail-section">
+        <div class="detail-container">
+            <div class="detail-header">
+                <h2 class="detail-title">八路军驻新疆办事处纪念馆</h2>
+                <p class="detail-subtitle">丝路红驿 统战丰碑</p>
+            </div>
+            
+            <div class="detail-content">
+                <h3>特殊历史地位</h3>
+                <p>该纪念馆是中国共产党在新疆抗日民族统一战线的重要历史见证，也是新疆革命斗争的核心象征地。1937-1942年间，此处作为中共领导新疆抗战救亡的"红色指挥中枢"，肩负联络苏联、保障国际援华通道、团结各族民众的重任，书写了抗战史与边疆革命史上的独特篇章。</p>
+                
+                <h4>统战枢纽使命：</h4>
+                <p>1937年，应新疆督办盛世才邀请，中共中央派陈云、邓发、陈潭秋等先后在此主持工作，以"八路军驻新疆办事处"名义（对外称"第三招待所"）秘密领导新疆抗日救亡运动，巩固抗日民族统一战线。</p>
+                
+                <h4>国际援华生命线：</h4>
+                <p>依托新疆毗邻苏联的地缘优势，办事处承担了接收和转运苏联援华物资的关键任务（包括武器、药品、飞机等），保障了抗战物资经"西北国际通道"源源不断输往前线。</p>
+                
+                <h4>革命火种播撒地：</h4>
+                <p>通过"新疆民众反帝联合会"等合法组织，培养毛泽民、林基路等大批党员干部，在财税、教育、民生等领域推动进步改革，深远影响新疆现代发展进程。</p>
+                
+                 <div class="detail-gallery">
+                    <div class="gallery-item">
+                        <img src="https://img.cdn1.vip/i/68e34e214bb42_1759727137.webp" alt="乌鲁木齐市革命历史" onclick="openImageViewer('images/WLMQ1.jpg')">
+                       <div class="image-note">图1： 馆内存放手稿</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://img.cdn1.vip/i/68e34e1dca14a_1759727133.webp" alt="乌鲁木齐市革命历史" onclick="openImageViewer('images/WMQ3.jpg')">
+                        <div class="image-note">图2： 手稿原件</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://img.cdn1.vip/i/68e34e236a8ca_1759727139.webp" alt="乌鲁木齐市革命历史" onclick="openImageViewer('images/WLMQ2.jpg')">
+                        <div class="image-note">图3： 馆内历史墙</div>
+                    </div>
+                </div>
+
+                
+                <h3>纪念馆核心组成</h3>
+                <p>旧址位于乌鲁木齐市胜利路392号，为一座土木结构二层黄楼，完整保留抗战时期原貌。现展陈体系分为：</p>
+                
+                <h4>1. 旧址本体复原区</h4>
+                <p>周恩来居室：1939年周恩来赴苏治病途中曾在此居住，指导新疆工作。</p>
+                <p>陈潭秋办公室兼卧室：最后一任办事处负责人在此工作至被捕牺牲，室内陈列其手稿、皮箱等遗物。</p>
+                <p>电台密室：秘密通讯室（墙体夹层设计），用于与延安、莫斯科联络。</p>
+                <p>工作人员宿舍：复原当年党员集体生活场景，展现艰苦工作环境。</p>
+                
+                <h4>2. 主题展览馆（现代化陈列厅）</h4>
+                <p>《热血天山——中共抗战在新疆》基本陈列：通过200余件珍贵文物、历史照片及动态沙盘，系统呈现：</p>
+                <ul>
+                    <li>统战奠基：中共与盛世才合作始末及统战策略；</li>
+                    <li>经济抗战：毛泽民主持新疆财政改革，稳定物价、建设民生。抗战期间，大批国际援助物资通过新疆运往前线。伊犁—迪化—哈密公路作为西北国际大通道的组成部分，在1937年7月到1938年7月一年之内就输送6000多吨苏联援华物资和中苏贸易物资，途经甘、陕两省到达抗日前线。为了确保这条国际交通运输线的畅通，八路军驻新疆办事处和新疆各族人民做了大量修筑和养护工作，还设立公路接待站，保障陆路和空中运送物资人员的供给。此外，八路军驻新疆办事处打通和维护了由延安经新疆到莫斯科的红色交通线，加强了中国共产党和共产国际的联系。；</li>
+                    <li>文化兴疆：林基路任新疆学院教务长，传播马列思想，在《新疆日报》等报纸以及《反帝战线》等报刊上发表文章，传播马克思主义，还以哈萨克文翻译了毛泽东同志的《论持久战》，并发表在《阿勒泰报》上。；</li>
+                    <li>巾帼英烈：女党员伍乃茵等领导"新兵营"家属开展抗战宣传。</li>
+                </ul>
+                <p>重点文物：陈潭秋家书、毛泽民亲批财政文件、林基路手刻革命剧本、苏联援华武器运输清单原件。</p>
+                
+                <h4>3. 英烈纪念广场</h4>
+                <p>"天山英魂"群雕：刻画陈潭秋、毛泽民、林基路、杜重远等烈士形象，彰显凛然气节。</p>
+                <p>烈士姓名墙：镌刻在新疆牺牲的27位中共党员姓名，包括航空队学员等隐蔽战线英雄。</p>
+                
+                <h3>铭记悲壮牺牲</h3>
+                <p>1942年盛世才转向反共，办事处被迫关闭，中共在疆人员遭残酷迫害：1942年，盛世才公开投靠蒋介石，走上反共的道路，下令逮捕了共产党员陈潭秋(时任办事处主任)、毛泽民、林基路等131人。办事处也被迫关闭。被捕的共产党员在狱中宁死不屈，留下了可歌可泣的英雄故事。1943年9月，陈潭秋、毛泽民、林基路、杜重远、乔国桢、陈振亚、吴茂林、祁天民等共产党员和进步人士惨遭杀害。抗战胜利后，经过严正交涉，关押在新疆的共产党员和进步人士终于获释，并与办事处其他留守同志一道于1946年返回延安。</p>
+                
+                <h4>"新疆烈士"群体就义：</h4>
+                <p>1943年，陈潭秋、毛泽民、林基路被秘密杀害于迪化（今乌鲁木齐）狱中；至1945年，百余名中共党员及进步人士遭囚禁或杀害，史称"新疆事件"。</p>
+                
+                <h4>航空队精英之殇：</h4>
+                <p>由红军骨干组成的"新疆航空队"43名学员中，10人死于狱中，幸存者后成为新中国空军奠基者。</p>
+            </div>
+            
+            <div class="back-btn" onclick="hideAllDetails()">返回成果展示</div>
+        </div>
+    </section>
+    
+    <!-- 鲁山县详细成果展示 -->
+    <section id="lushan" class="detail-section">
+        <div class="detail-container">
+            <div class="detail-header">
+                <h2 class="detail-title">豫西革命纪念馆（鲁山邓小平旧居）</h2>
+                <p class="detail-subtitle">位置与建筑特色</p>
+            </div>
+            
+            <div class="detail-content">
+                <h3>位置与建筑特色</h3>
+                <p>豫西革命纪念馆位于鲁山县老城区中心的老城大街中段，始建于1891年，距今已有一百多年历史，是西欧传教士来传教时所建造。原为民国时期的一处传统豫西民居院落，青砖灰瓦，四合院布局，主体建筑为两层木结构小楼，现完整保存了邓小平当年居住的办公室、会议室及生活起居室。称为“牧师楼”，楼房为砖木结构，具有西欧建筑风格，外部结构雄伟，内部设计精巧、庄严肃穆、美观大方、起居方便、经久耐用，是今存西洋建筑的活标本。楼顶三道房脊呈“工”字形，故又称“工字楼”。它曾是豫陕鄂边区和豫西革命公署党政军及中原局领导人邓小平等同志的居住办公处，属革命纪念地。且存有革命时期的大量文物，具有重要历史价值。2003年对该楼进行修缮，并收集鲁山早期革命活动及抗日战争、解放战争时期重要事件的大量文字、图片资料和实物资料。与其配套的还有邓小平同志在鲁山召开的4·25会议旧址和地下防空洞等附属建筑。 </p>
+                
+                <h3>历史细节与事件</h3>
+                <p>1947年11月，刘邓大军千里跃进大别山后，为牵制国民党军队，邓小平率中原局机关转战豫西，选定鲁山作为临时指挥中心。在此居住的28天期间，邓小平主持召开了著名的豫西区党委扩大会议（史称"鲁山会议"），会议制定了"发动群众、建立政权、扩大武装"的三大任务，并首次提出"开辟豫陕鄂解放区"的战略方针。会议期间，邓小平还起草了《关于执行〈中国土地法大纲〉的指示》，推动了中原地区的土地改革运动。</p>
+                
+                 <div class="detail-gallery">
+                    <div class="gallery-item">
+                        <img src="https://img.cdn1.vip/i/68e34c3523e44_1759726645.webp" alt="鲁山县革命历史" onclick="openImageViewer('images/LS1.jpg')">
+                       <div class="image-note">图1：豫西革命纪念馆邓小平像</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://img.cdn1.vip/i/68e34e6c775aa_1759727212.webp" alt="鲁山县革命历史" onclick="openImageViewer('images/LS3.jpg')">
+                        <div class="image-note">图2：鲁山县革命烈士陵园</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://img.cdn1.vip/i/68e34e6c775aa_1759727212.webp" alt="鲁山县革命历史" onclick="openImageViewer('images/LS4.jpg')">
+                        <div class="image-note">图3：修复后的中原军区、中原野战军司令部河南省宝丰县商酒务镇皂角树村旧址 </div>
+                    </div>
+                </div>
+
+                
+                <h3>展陈与教育功能</h3>
+                <p>纪念馆设有四个主题展厅：</p>
+                <ul>
+                    <li>第一展厅：以"挺进豫西"为主题，通过沙盘、作战地图和实物（如邓小平使用过的马灯、电报机）还原刘邓大军转战历程；</li>
+                    <li>第二展厅：聚焦"鲁山会议"，复原会议场景，展示会议原始记录及邓小平手稿复印件；</li>
+                    <li>第三展厅：陈列豫西军民支前文物，如独轮车、纺车、军鞋等；</li>
+                    <li>第四展厅：为邓小平生平专题展，通过图片与影像展现其革命生涯。</li>
+                </ul>
+                <p>纪念馆年均接待游客超10万人次，2020年被列入河南省红色旅游精品线路。</p>
+                
+                <h3>鲁山县革命烈士陵园</h3>
+                <h4>历史沿革与规模</h4>
+                <p>陵园始建于1952年，占地约80亩，历经三次扩建，现安葬烈士遗骸586具，其中无名烈士墓217座。陵园入口处矗立一座高19.47米的汉白玉纪念碑，象征1947年鲁山解放，碑身镌刻"革命烈士永垂不朽"八个鎏金大字，为开国上将许世友题写。</p>
+                
+                <h4>主要纪念设施</h4>
+                <p>烈士墓区：按牺牲时期分为抗日战争、解放战争、剿匪作战三大片区，其中著名烈士包括豫西抗日英雄吴凤翔（击毙日军少将的"豫西第一枪"参与者）；</p>
+                <p>革命历史纪念馆：馆内珍藏烈士遗物200余件，如日记、武器、勋章，并设有互动电子屏可查询烈士生平；</p>
+                <p>英烈墙：刻录全县1124名烈士姓名，墙前常年摆放群众敬献的鲜花。</p>
+                
+                <h4>纪念活动</h4>
+                <p>每年清明节、"烈士纪念日"期间，当地政府联合驻军部队在此举行公祭仪式，并组织"红色故事宣讲团"现场讲述烈士事迹。2006年8月，豫西革命纪念馆被河南省政府批准为“第四批文物保护单位”；2013年3月，被国务院公布为“第七批全国重点文物保护单位”；2020年，被河南省委组织部命名为“河南省第一批红色教育基地”;2021年，陵园被列为国家级烈士纪念设施。</p>
+                
+                <h3>中原军区及中原野战军旧址群</h3>
+                <h4>核心旧址分布</h4>
+                <p>鲁山县现存中原军区机关旧址5处，主要分布在张良镇、瓦屋镇等地：</p>
+                <ul>
+                    <li>张良镇杨李沟村：中原军区司令部旧址，现存石砌窑洞3孔，为陈毅、邓子恢办公地；</li>
+                    <li>瓦屋镇土桥村：中原野战军野战医院旧址，保留有手术室石台、药碾等实物；</li>
+                    <li>董周乡康庄村：中原军区兵工厂旧址，曾生产手榴弹、修复枪械。</li>
+                </ul>
+                
+                <h4>历史贡献</h4>
+                <p>1947-1948年，中原野战军在此休整期间完成多项战略任务：</p>
+                <ul>
+                    <li>豫西牵制作战：发动"鲁山-宝丰战役"，歼灭国民党整编第十五师2000余人；</li>
+                    <li>培养干部：创办"豫西军政大学"，培训基层干部1500余名；</li>
+                    <li>支援淮海战役：鲁山民众组成2万人的支前大队，运送粮食30万斤、担架500副。</li>
+                </ul>
+            </div>
+            
+            <div class="back-btn" onclick="hideAllDetails()">返回成果展示</div>
+        </div>
+    </section>
+    
+    <!-- 大悟县详细成果展示 -->
+    <section id="dawu" class="detail-section">
+        <div class="detail-container">
+            <div class="detail-header">
+                <h2 class="detail-title">大悟县：鄂豫皖赤都 铁血大别山</h2>
+                <p class="detail-subtitle">全国著名革命老区 / 鄂豫皖革命根据地核心区 / 徐海东大将故乡</p>
+            </div>
+            
+            <div class="detail-content">
+                <h3>大悟县在中国革命中的历史地位</h3>
+                
+                <h4>土地革命时期（1927-1937）——鄂豫皖苏区的战略要地</h4>
+                <p>红四方面军的摇篮：1931年，红四方面军在黄安（今红安）、麻城、大悟一带组建，大悟成为重要兵源地和作战区。</p>
+                <p>徐海东与红二十五军：徐海东（开国大将，1900年6月17日—1970年3月25日），男，原名徐元清 ，曾用名徐少奎 ，湖北黄陂（今大悟县）徐家桥村人 ，中国人民解放军大将 ，中国共产党的优秀党员 ，中国人民解放军高级将领 、卓越的军事家 ，久经考验的无产阶级忠诚战士 ，人民解放军36名军事家之一 ，中共第八届、九届中央委员。率领红二十五军长征，其家族66人为革命牺牲，被誉为"满门忠烈"。</p>
+                <p>率领红二十五军长征，其家族66人为革命牺牲，被誉为"满门忠烈"。与红二十八军：在主力红军长征后，高敬亭率红二十八军坚持大别山游击战，牵制大量国民党军队。</p>
+                
+                <h4>抗日战争时期（1937-1945）——新四军五师的抗战中枢</h4>
+                <p>李先念领导新四军第五师：以大悟白果树湾为指挥中心，建立豫鄂边区抗日根据地，牵制日伪军数万人。</p>
+                <p>新街战斗（1939年）：新四军在此伏击日军，毙伤敌300余人，提振华中抗战信心。</p>
+                <p>统战与民主政权建设：实行"三三制"民主政权，团结各阶层共同抗日。</p>
+                
+                <h4>解放战争时期（1946）——中原突围的战略起点</h4>
+                <p>宣化店谈判：1946年，周恩来在此揭露国民党假和谈阴谋，为中原突围争取时间。</p>
+                <p>中原突围：6万解放军突破30万敌军包围，揭开解放战争序幕。中原突围是解放战争时期中国人民解放军在鄂豫皖边突破国民党军围攻的战略转移行动。1946年6月下旬，蒋介石破坏国共双方于1月签订的停战协定和5月签订的《汉口协议》，调集30万军队将中原军区5万余人包围在湖北北部宣化店地区，军区司令员李先念、政治委员郑位三率部于26日突围，主力分两路从信阳以南柳林、孝感以北王家店附近，越过平汉铁路西进，沿途粉碎国民党军的围追堵截，于7月下旬分别进入陕南和鄂西北地区，组成鄂豫陕、鄂西北军区。中原军区胜利突围，歼敌5000余人，保存了力量，牵制国民党军30余个旅，有力配合了其他解放区的作战。ZYTW</p>
+                
+               <div class="detail-gallery">
+                    <div class="gallery-item">
+                        <img src="https://img.cdn1.vip/i/68e34eaab5251_1759727274.webp" alt="大悟县革命历史" onclick="openImageViewer('images/LS1.jpg')">
+                        <div class="image-note">图1：中原突围纪念馆内</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://img.cdn1.vip/i/68e34eb0953fa_1759727280.webp" alt="大悟县革命历史" onclick="openImageViewer('images/LS3.jpg')">
+                        <div class="image-note">图2：中原突围将领</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://img.cdn1.vip/i/68e34eb0d5b95_1759727280.webp" alt="大悟县革命历史" onclick="openImageViewer('images/LS4.jpg')">
+                        <div class="image-note">图3：中原军区部队突围形式图 </div>
+                    </div>
+                </div>
+
+   
+                <h3>大悟红色革命精神的核心内涵</h3>
+                
+                <h4>忠诚信仰，不怕牺牲</h4>
+                <p>徐海东家族66人牺牲，红二十八军战士在极端困难下坚持游击战。大悟县1.6万烈士载入史册，占当时全县人口近7%。</p>
+                
+                <h4>依靠群众，军民同心</h4>
+                <p>百姓冒死掩护红军、新四军，提供粮食和情报。"最后一碗米送军粮，最后一块布做军装"是大悟人民的真实写照。</p>
+                
+                <h4>实事求是，灵活斗争</h4>
+                <p>新四军五师在装备落后情况下，发明"竹制迫击炮"，开展灵活游击战。中原突围时采取"声东击西"战术，成功突破封锁。</p>
+                
+                <h4>敢于胜利，信念坚定</h4>
+                <p>面对国民党"铁桶围剿"，红军仍坚持战斗，最终迎来全国解放。</p>
+                
+                <h3>大悟红色革命的历史启示</h3>
+                
+                <h4>革命胜利离不开人民的支持</h4>
+                <p>大悟的红色历史证明，中国共产党之所以能胜利，根本在于赢得民心。</p>
+                
+                <h4>坚定的理想信念是战胜困难的关键</h4>
+                <p>无论是土地革命、抗日战争还是解放战争，革命者始终坚信胜利。</p>
+                
+                <h4>斗争智慧与实事求是精神至关重要</h4>
+                <p>从游击战到中原突围，灵活的战略战术是革命成功的重要因素。</p>
+                
+                <h4>红色基因需要代代传承</h4>
+                <p>大悟的烈士事迹和革命精神，是新时代进行爱国主义和革命传统教育的宝贵资源。</p>
+            </div>
+            
+            <div class="back-btn" onclick="hideAllDetails()">返回成果展示</div>
+        </div>
+    </section>
+    
+    <!-- 宁陕县详细成果展示 -->
+    <section id="ningshan" class="detail-section">
+        <div class="detail-container">
+            <div class="detail-header">
+                <h2 class="detail-title">江口烈士陵园</h2>
+                <p class="detail-subtitle">秦岭泣血铭忠骨 中原突围铸丰碑</p>
+            </div>
+            
+            <div class="detail-content">
+                <h3>特殊历史地位</h3>
+                <p>陵园位于宁陕县江口回族镇，是中原突围战役悲壮结局的历史见证地，承载着1946年国共谈判破裂后震惊中外的"江口遇害事件"。此地标志着中国共产党为争取和平民主作出的巨大牺牲，揭露了国民党当局背信弃义的暴行，在解放战争史上具有警示意义。</p>
+                
+                <h4>中原突围关键节点：</h4>
+                <p>1946年6月，中原人民解放军遵照党中央和毛主席的战略部署，突破国民党20多万军队的重重包围（"铁桶围歼计划"），转战到陕南，胜利完成了战略转移任务。当王震将军所率领的三五九旅和干部旅首先到达陕南时，国民党当局搞和平欺骗，不断派飞机撒传单，多次要求中原部队派出代表到西安和谈。为了揭露国民党反动派假和谈真内战的阴谋，中原军区派干部旅旅长张文津、政治部主任吴祖贻、军区干部毛楚雄三同志为和谈代表，前往西安谈判。</p>
+                
+                <h4>和平使命的终结：</h4>
+                <p>8月7日，张文津、吴祖贻、毛楚雄三位同志，携带军调部武汉第九执行小组旗帜、符号、文件，从镇安县杨泗庙出发，于10日途径宁陕县江口时，被国民党胡宗南部六十一师一八一团秘密杀害。党中央对这一事件非常重视，在南京的周恩来副主席和在北平的军调部委员叶剑英同志，当即向国民党当局提出强烈抗议，延安《解放日报》对胡宗南的阴谋也作了揭露，胡宗南矢口否认。于1946年8月10日遭活埋杀害，时年分别为35岁、29岁、19岁。事件暴露国民党假和谈真内战的本质(下图从左到右分别为张文津、吴祖贻、毛楚雄)。</p>
+                
+                 <div class="detail-gallery">
+                    <div class="gallery-item">
+                        <img src="https://img.cdn1.vip/i/68e34eda5fda2_1759727322.webp" alt="宁狭县革命历史" onclick="openImageViewer('images/ZWJ.webp')">
+
+                        <div class="image-note">图1：张文津</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://img.cdn1.vip/i/68e34eddb9649_1759727325.webp" alt="宁狭县革命历史" onclick="openImageViewer('images/WZY.webp')">
+
+                        <div class="image-note">图2： 吴祖贻</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://img.cdn1.vip/i/68e34ee0c84e2_1759727328.webp" alt="宁狭县革命历史" onclick="openImageViewer('images/MCX.jpg')">
+
+                        <div class="image-note">图3：毛楚雄</div>
+                    </div>
+                </div>
+
+
+                
+                <h3>陵园核心组成</h3>
+                <p>陵园始建于1984年，2006年扩建为纪念园区，占地约15亩，分为三大功能区：</p>
+                
+                <h4>1. 三烈士纪念园区</h4>
+                <p>烈士纪念碑：高12米，碑体镌刻王震将军题词"豫鄂陕革命根据地的英雄永垂不朽"，基座浮雕展现中原突围行军场景。</p>
+                <p>烈士墓冢：并排安葬张文津、吴祖贻、毛楚雄三烈士遗骨（1986年遗骸迁葬于此），汉白玉墓碑刻有生平简介。</p>
+                <p>遇害遗址标识：原遇害地（江口镇旬河畔）设立纪念石刻，书"三烈士殉难处"。</p>
+                
+                <h4>2. 三烈士纪念馆</h4>
+                <p>主题陈列《血沃秦岭》：通过150余件实物、文献及场景复原，系统呈现：</p>
+                <ul>
+                    <li>中原突围战略背景（军事地图、电报手稿）</li>
+                    <li>三烈士生平事迹（张文津红军时期战刀、吴祖贻日记、毛楚雄家书仿件）</li>
+                    <li>遇害事件真相揭露（国民党密杀令档案、1984年中央调查组发掘遗骨照片）</li>
+                </ul>
+                <p>重点文物：军调部第九执行小组臂章原件、王震追认烈士的亲笔信、毛楚雄牺牲时所穿皮鞋（复制品）。</p>
+                
+                <h4>3. 红色文化长廊</h4>
+                <p>豫鄂陕边区斗争史展墙：图文展示李先念、郑位三等率部在宁陕建立游击根据地的历程（1946-1947年）。</p>
+                <p>英烈名录墙：铭刻71位在宁陕牺牲的中原突围部队指战员姓名。</p>
+                
+                <h3>历史真相与追认</h3>
+                
+                <h4>尘封38年的悬案：</h4>
+                <p>毛楚雄(1927年9月8日-1946年8月10日)，毛泽覃与周文楠之子，毛泽东之侄;原籍湖南省湘潭县，生于长沙，从小由外祖母抚养成人;毛楚雄小时刻苦好学，热爱祖国，决心"继父之志，报父之仇"，"做一个改革社会的人物"。
+
+1945年9月，在湖南参军，入王震率领的359旅，后任中原军区干部;1946年6月29日，参加中原突围，随359旅自湖北大悟县宣化店出发，经湖北、河南等地到达陕南;次年秋，护送张文津、吴祖贻等赴西安参加和平谈判的途中，在陕西省宁陕县东江口镇被国民党部队截留，蒋介石授意胡宗南"就地秘密处决" ，一行四人惨遭杀害，时年19岁。因国民党掩盖罪行，三烈士下落成谜，直至1984年经中央调查组查证遗骨、走访证人终获真相。</p>
+                
+                <h4>迟来的昭雪：</h4>
+                <p>1985年湖北省政府追认三烈士为革命烈士；1986年遗骨迁葬陵园；2005年遇害地立碑。</p>
+                
+                <h4>毛氏家族的忠烈：</h4>
+                <p>毛楚雄为毛泽东家族6位烈士中最年轻者，其牺牲体现"革命不问出身，信仰不分年龄"。</p>
+            </div>
+            
+            <div class="back-btn" onclick="hideAllDetails()">返回成果展示</div>
+        </div>
+    </section>
+    
+    <!-- 罗田县详细成果展示 -->
+    <section id="luotian" class="detail-section">
+        <div class="detail-container">
+            <div class="detail-header">
+                <h2 class="detail-title">胜利烈士陵园</h2>
+                <p class="detail-subtitle">罗田革命圣地，鄂豫皖精神丰碑</p>
+            </div>
+            
+            <div class="detail-content">
+                <h3>崇高的历史地位</h3>
+                <p>胜利烈士陵园不仅是一处庄严肃穆的纪念场所，更承载着厚重的革命历史。它被公认为罗田县革命的策源地和鄂豫皖革命根据地的核心区域之一。这片热土点燃了罗田革命的星星之火，并见证了鄂豫皖边区艰苦卓绝的斗争历程。</p>
+                
+                <h4>革命火种初燃：</h4>
+                <p>1926年，革命先驱李梯云在罗田县肖家坳（今属胜利镇）的金凤楼（又名肖方故居）主持成立了中共罗田县第一个党支部，标志着罗田人民的革命斗争从此有了坚强的领导核心，揭开了罗田革命历史的新篇章。</p>
+                
+                <h4>将星闪耀之地：</h4>
+                <p>在土地革命战争时期，这里成为重要的战略支点。徐向前元帅、王树声大将等中国工农红军的杰出领导人曾亲自在此指挥战斗，领导根据地军民开展武装斗争、土地革命和政权建设，为鄂豫皖革命根据地的巩固与发展作出了不可磨灭的贡献。他们的足迹深深烙印在这片土地上。作为罗田地区革命策源地和鄂豫皖革命根据地之一，胜利境内诞生了全县最早的党团组织和农民自卫武装，红一军、红四军、红二十五军、红二十八军、刘邓大军在罗田，也都是以这里作为主要活动区域。。</p>
+                
+               <div class="detail-gallery">
+                    <div class="gallery-item">
+                        <img src="https://img.cdn1.vip/i/68e34f2236d97_1759727394.jpg" alt="罗田县革命历史" onclick="openImageViewer('images/LT2.jpg')">
+                        <div class="image-note">图1：红一军军部旧址</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://img.cdn1.vip/i/68e34f9887cc5_1759727512.webp" alt="罗田县革命历史" onclick="openImageViewer('images/WGH.jpg')">
+                        <div class="image-note">图2：吴光浩生平</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://img.cdn1.vip/i/68e34f7bc91c2_1759727483.webp" alt="罗田县革命历史" onclick="openImageViewer('images/LTY.jpg')">
+                        <div class="image-note">图3：李梯云生平</div>
+                    </div>
+                </div>
+
+                
+                <h3>陵园主要组成部分</h3>
+                <p>陵园整体规划分为东西两区，集纪念、教育、文物保护于一体：</p>
+                
+                <h4>东区：陵园区（庄严肃穆，永志纪念）</h4>
+                <p>核心纪念广场：占地约2万平方米（约30亩），视野开阔，气氛庄重。</p>
+                <p>巍峨烈士纪念碑：矗立于广场中央，高达12米，气势恢宏。碑身正面镌刻着由原全国政协副主席王任重同志亲笔题写的"革命烈士永垂不朽"八个鎏金大字，字字千钧，表达了对先烈无限的敬仰与永恒的怀念。</p>
+                <p>革命烈士展览馆（陈列馆）：建于1988年，是陵园重要的历史教育场所。馆内珍藏有大量珍贵的革命历史文物和历史照片（约200余件/套），系统展示了罗田县及鄂豫皖边区革命斗争的艰难历程、重大事件、著名英烈的光辉事迹以及根据地军民英勇奋斗的历史画卷。这些无声的文物是峥嵘岁月最有力的见证。</p>
+                
+                <h4>西区：文物保护区（历史遗迹，鲜活见证）</h4>
+                <p>这里是革命历史事件的原址所在地，保留了多处极具历史价值的遗迹：1926年夏，在董必武的指导下，共产党员李梯云受中共湖北区执行委员会派遣来罗田开展革命工作，在金凤楼建立了中共罗田支部（李梯云任书记），播下了罗田革命火种；10月，在陈家畈东岳庙成立了中共商罗麻特别支部（肖方任书记）。随后，还组成了罗田第一支农民武装——滕家堡农民自卫军，参加组织了黄麻起义和商南起义。1927年5月，共产党员夏登阶、肖锦云等十三人在反革命暴乱分子的屠刀下壮烈牺牲。1929年5月，黄麻起义领导人、鄂豫边红军和苏区创建人、中国工农红军高级指挥员、红十一军军长吴光浩率十余人赴河南商城，途经罗田县滕家堡，遭反动民团伏击，英勇牺牲，年仅32岁，胜利镇在此建了吴光浩烈士纪念亭。解放战争时期，中共罗田工委书记廖汝怀、滕家堡区区长曹剑影等数十人在此惨遭国民党反动派杀害。滕家堡地区牺牲的革命烈士有二百余名。</p>
+                <ul>
+                    <li>金凤楼（肖方故居）：中共罗田县第一个党支部诞生地。这座古朴的建筑是罗田革命火种的起源点，具有里程碑意义。</li>
+                    <li>吴光浩烈士就义处：1929年5月，中国工农红军第十一军军长、鄂豫边革命根据地和红军的主要创始人之一吴光浩同志在此不幸牺牲。该处是缅怀这位卓越军事指挥员的重要地点。</li>
+                    <li>"五·二九"惨案烈士殉难处及纪念碑：纪念1927年5月29日（农历）发生在罗田滕家堡（今胜利镇）的反革命暴乱事件。在这次事件中，夏登阶（罗田县委书记）等十余名共产党员和革命志士惨遭国民党反动派和地主武装杀害，英勇就义。
+                    <li>李梯云烈士墓：李梯云，又名李继棠。胜利镇上金垸皂树坳人。1907年生， 1924年考入董必武创办的武汉中学，同年加入中国共产党。1925年考入武昌中华大学。1926年夏，受组织委派，回罗田开展革命工作，发展党员，建立党组织。1926年8月，他主持在滕家堡金凤楼成立第一个党支部――中共罗田支部，并当选为书记。同年12月，中共罗田县委正式成立，他任县委书记。从此，罗田地区的大革命运动在以李梯云为首的中共罗田县委领导下蓬勃兴起。大革命失败后，李梯云秘密转入商南继续从事革命活动。历任中共商城南邑区委委员、中共商罗麻特别区委委员、中共赤城县委书记、中共鄂皖特委委员、中国工农红军第11军32师党委书记兼政治部主任等职。在此期间，他与徐思庶、肖方、周维炯等人，成功组织并指挥了商南武装起义，创建了鄂豫皖第二支工农红军。1931年，在金寨狮子垴指挥作战中，不幸中弹牺牲。年仅25岁。</li>
+                    <li>红一军军部旧址（或相关旧址）：红一军军部旧址位于胜利镇胜利老街中，为一进三重的店铺建筑，占地面积约2500平方米，采用抬梁式构架和单檐硬山顶屋面。1930年12月上旬，徐向前、许继慎率红一军经罗田向商南进发，在滕家堡驻留休整期间，其政治部发布了《告罗田滕家堡群众书》，现存文件原件藏于黄冈市博物馆 。该旧址于2022年12月1日被列入第二批湖北省不可移动革命文物名录。由鄂豫皖边区的红军合编而成的中国工农红军第一军曾在此一带活动，军部曾设于此或附近区域，是重要的军事指挥机构遗址。</li>
+                </ul>
+            </div>
+            
+            <div class="back-btn" onclick="hideAllDetails()">返回成果展示</div>
+        </div>
+    </section>
+    
+    <!-- 沙家浜镇详细成果展示 -->
+    <section id="shajiabang" class="detail-section">
+        <div class="detail-container">
+            <div class="detail-header">
+                <h2 class="detail-title">沙家浜历史背景与真实事件</h2>
+                <p class="detail-subtitle">芦苇荡中的抗战传奇，军民鱼水情的历史见证</p>
+            </div>
+            
+            <div class="detail-content">
+                <h3>"江抗"东进</h3>
+                <p>沙家浜是新四军英勇战斗、发展壮大的地方，也是“新江抗”部队诞生的摇篮。1939年5月，遵照中共中央“向南巩固，向东作战，向北发展”的方针策略，时任新四军六团团长的叶飞率领新四军六团，以“江南抗日义勇军”（简称“江抗”）的名义东进,在常熟、阳澄湖一带建立游击根据地。沙家浜（当时属横泾乡）因芦苇荡密布、水路复杂，成为新四军伤病员隐蔽和休整的天然屏障。</p>
+                
+                <h4>"芦荡火种"的由来</h4>
+                <p>1939年10月，“江抗”部队受到国民党顽固派的军事挑衅，为了顾全抗日统一战线大局，“江抗”奉命西移，在阳澄湖畔的后方流动医院留下了36名伤病员（以夏光、刘飞等为骨干）。沙家浜儿女以自己的身家性命，掩护、照料着新四军的伤病员。为了伤病员的安危，千万个阿庆嫂、千万个沙奶奶临危不惧，大智大勇与敌人周旋，与子弟兵一起，出生入死，浴血奋战，不惜献出自己的生命，军与民结下了唇齿相依、骨肉相连的鱼水深情。后来，以康复的伤病员为骨干，组成了“新江抗”部队。到1941年3月，部队已发展成为新四军第六师十八旅。之后，该部转战于大江南北，扬威于国门内外，参加了鲁南、莱芜、孟良崮、豫东、淮海、渡江、解放大上海等重大战役，为抗日战争、解放战争、抗美援朝战争的胜利作出了巨大贡献。为铭记人民养育之恩，中国人民解放军第二十集团军60旅某连至今仍以“沙家浜”部队命名。</p>
+                
+                <h4>军民鱼水情</h4>
+                <p>沙家浜群众为掩护新四军，发明"芦花鞋""水上暗号"等方法传递情报，并利用茶馆、渔船等作联络点，形成地下交通网。</p>
+                
+               <div class="detail-gallery">
+                    <div class="gallery-item">
+                        <img src="https://img.cdn1.vip/i/68e34fc198790_1759727553.webp" alt="常熟市革命历史" onclick="openImageViewer('images/XW1.jpeg')">
+                        <div class="image-note">图1：叶飞题词的照壁</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://img.cdn1.vip/i/68e34fc79f2b5_1759727559.webp" alt="常熟市革命历史" onclick="openImageViewer('images/XW2.jpeg')">
+                        <div class="image-note">图2： 沙家浜纪念馆内部</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://img.cdn1.vip/i/68e34fcb92ab3_1759727563.webp" alt="常熟市革命历史" onclick="openImageViewer('images/XW.3jpeg')">
+                        <div class="image-note">图3： 三十六名伤员</div>
+                    </div>
+                </div>
+
+                
+                <h3>红色资源的核心载体</h3>
+                
+                <h4>历史人物与原型</h4>
+                <p>夏光：新四军伤病员负责人，京剧《沙家浜》中"郭建光"的主要原型。</p>
+                <p>"阿庆嫂"：艺术形象，综合了陆二妹、朱凡（烈士）等众多抗日妇女的事迹。</p>
+                <p>胡肇汉：原"江抗"独立大队长，后叛变投敌（《沙家浜》中"胡传魁"的原型之一）。</p>
+                
+                <h4>关键遗址与纪念地</h4>
+                <p>后方医院旧址：位于芦苇荡深处，现保留部分复原场景。</p>
+                <p>鲍家湾战斗遗址：1940年新四军在此伏击日伪军。</p>
+                <p>"江抗"联络站旧址：多依托茶馆、祠堂等隐蔽场所。</p>
+               <p>沙家浜革命历史纪念馆： 位于常熟市的沙家浜革命历史纪念馆是为纪念和弘扬沙家浜军民光荣传统而建立的教育展览馆，占地67万平方米。在抗日战争时期，位于阳澄湖畔的沙家浜成为苏、常、太游击根据地。依靠当地人民群众的支持，利用阳澄湖地区天然地理条件，我军开展艰苦卓绝的抗日武装斗争。血战沙家浜、激战阳沟娄、伏击八字桥、夜袭浒墅关、奇袭虹桥飞机场等历史事件直到如今仍广为传颂。该馆再现了当年沙家浜抗日军民鱼水情深，共同抗敌的感人事迹。
+                <h4>文献与文物</h4>
+                <p>刘飞将军回忆录《火种》（后改编为京剧《沙家浜》剧本）。</p>
+                <p>新四军在沙家浜使用的土枪、草鞋、医疗器具等实物（藏于革命历史纪念馆）。</p>
+                
+                <h3>历史与艺术的结合</h3>
+                
+                <h4>从现实到文艺</h4>
+                <p>1957年，上海沪剧团根据真实事件创作《芦荡火种》，后改编为京剧《沙家浜》，成为"革命样板戏"之一，使沙家浜名扬全国。剧中"智斗""十八棵青松"等情节源于真实斗争策略（如利用茶馆试探敌情）。</p>
+                
+                <h4>争议与澄清</h4>
+                <p>历史上并无"春来茶馆"，原型是多个分散的联络点。"沙家浜"地名实为艺术命名，原属横泾乡，后因文艺影响更名。在革命战争年代，沙家浜儿女与新四军共抗敌寇，结下了军民鱼水深情。在新的历史时期，集全国百家红色旅游经典景区、全国爱国主义教育示范基地于一身的沙家浜革命历史纪念馆，将继续坚持“坚守红色、宣传红色、传承红色”的历史使命，充分发挥红色旅游景区的典范作用，为新时期当地的社会经济发展作出新的贡献。</p>
+            </div>
+            
+            <div class="back-btn" onclick="hideAllDetails()">返回成果展示</div>
+        </div>
+    </section>
+    
+    <!-- 平定县详细成果展示 -->
+    <section id="pingding" class="detail-section">
+        <div class="detail-container">
+            <div class="detail-header">
+                <h2 class="detail-title">平定县红色资源</h2>
+                <p class="detail-subtitle">太行山下的红色堡垒，晋察冀边区的抗战缩影</p>
+            </div>
+            
+            <div class="detail-content">
+                <h3>七亘大捷遗址及纪念馆</h3>
+                <p>位置：平定县东回镇七亘村</p>
+                
+                <h4>历史事件：</h4>
+                <p>1937年七七事变后，日本侵略军发动了全面侵华战争。10月，娘子关告急（10月26日失守）。10月中旬，八路军第129师师长刘伯承率部驰援娘子关国民党友军，在七亘山上设伏，布下了天罗地网。连续两次伏击进犯太原方向之日军，首次运用“重叠待伏”战术，八路军以伤亡30余人的代价歼毙敌人400余名。取得了辉煌的战绩。七亘大捷的光辉战例，揭开了太行山抗日游击战争的序幕，打开了平（东）定县抗战局面。</p>
+                
+                <h4>遗址构成：</h4>
+                <p>伏击战场：保留当年设伏的山崖、古道弹痕；刘伯承指挥所旧址：村内石砌窑洞，展示作战地图复制品；纪念馆：设"声光电战术推演沙盘"，动态还原伏击过程。</p>
+                <p>荣誉：国家级抗战纪念设施（2020年列入）。</p>
+                
+                <div class="detail-gallery">
+                    <div class="gallery-item">
+                        <img src="https://img.cdn1.vip/i/68e34daa847f6_1759727018.webp" alt="平定县革命历史" onclick="openImageViewer('images/XW1.jpeg')">
+                        <div class="image-note">图1：七旦大捷纪念碑</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://img.cdn1.vip/i/68e35009799fc_1759727625.webp" alt="平定县革命历史" onclick="openImageViewer('images/XW2.jpeg')">
+                        <div class="image-note">图2： 八路军战士据守的洞口</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://img.cdn1.vip/i/68e3500abc29b_1759727626.webp" alt="平定县革命历史" onclick="openImageViewer('images/XW.3jpeg')">
+                        <div class="image-note">图3： 七旦大捷战场原址</div>
+                    </div>
+                </div>
+
+
+                <h3>平定烈士陵园</h3>
+                <h4>历史地位：</h4>
+                <p>晋东地区规模最大的烈士安葬地（1955年建）</p>
+                
+                <h4>纪念设施：</h4>
+                <p>主纪念碑：高24米，碑文由徐向前元帅题写；</p>
+                <p>烈士墓区：安葬2176名烈士，含百团大战"磨河滩钢铁连"全连殉国官兵；</p>
+                <p>晋东抗战纪念馆：陈列日军焚烧村庄的焦土标本、民兵自制石雷等。</p>
+                <p>特殊纪念：设"巾帼英烈墙"，刻录126名女烈士事迹，如救护队员梁奔前（被日军活埋年仅19岁）。</p>
+                
+                <h3>正太铁路破袭战旧址群</h3>
+                <h4>战略意义：</h4>
+                <p>百团大战第一阶段核心战场</p>
+                
+                <h4>关键节点：</h4>
+                <p>娘子关车站遗址：八路军攻克的唯一日军大型车站，现存爆破点残迹；</p>
+                <p>磨河滩铁桥：129师工兵连炸毁的铁路桥墩遗迹仍在；</p>
+                <p>巨城兵站：秘密转运站地道网保存完好（长1.2公里）。</p>
+                <p>口述史记录：馆藏200小时民众支前访谈影像，记录群众拆卸铁轨、搬运战利品场景。</p>
+                
+                <h3>地方革命人物纪念地</h3>
+                
+                <h4>1. 郭一平故居纪念馆</h4>
+                <p>人物贡献：平定首任抗日县长（1938年牺牲），建立晋东首个县级抗日政权</p>
+                <p>展陈亮点：1937年《平定抗日救国会宣言》手稿；使用过的土制印章、秘密交通员伪装道具（货郎担等）。</p>
+                
+                <h4>2. "红色三杰"纪念园</h4>
+                <p>纪念对象：</p>
+                <ul>
+                    <li>孙竹庭：作为平定牺盟会的创始人，他在抗日战争时期发挥了重要作用，积极组织和动员当地民众参与抗日救亡运动，为平定地区的抗日斗争奠定了坚实的基础。</li>
+                    <li>黄敬斋：担任平定工人游击队的组织者，他在艰苦的战争环境中，带领工人阶级英勇斗争，灵活运用游击战术，有效地打击了敌人的嚣张气焰，为平定地区的抗日事业作出了卓越贡献。</li>
+                    <li>李煦明：作为晋东地委情报负责人，他肩负着搜集和分析敌情的重要任务，凭借敏锐的洞察力和高超的情报处理能力，为晋东地区的抗日斗争提供了大量准确、及时的情报，为战略决策和战斗部署提供了有力支持。</li>
+                </ul>
+                <p>特色展示：复原了1938年地下印刷所，可体验蜡版刻印革命传单。</p>
+            </div>
+            
+            <div class="back-btn" onclick="hideAllDetails()">返回成果展示</div>
+        </div>
+    </section>
+    
+    <!-- 联系我们部分 -->
+    <section class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>关于我们</h3>
+                    <p>武汉铁路职业技术学院三下乡团队致力于红色文化的传承与弘扬，通过实地调研、资料整理、成果展示等方式，让更多人了解革命历史，传承革命精神。</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-qq"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-angle-right"></i><a href="#home">首页</a></li>
+                        <li><i class="fas fa-angle-right"></i><a href="#counties">探索县域</a></li>
+                        <li><i class="fas fa-angle-right"></i><a href="#timeline">历程回顾</a></li>
+                        <li><i class="fas fa-angle-right"></i><a href="#team">团队成员</a></li>
+                        <li><i class="fas fa-angle-right"></i><a href="#achievements">成果展示</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>联系我们</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i><span>湖北省武汉市江夏区藏龙岛科技园</span></li>
+                        <li><i class="fas fa-phone"></i><span>15287456679</span></li>
+                        <li><i class="fas fa-envelope"></i><span>hongsezuji@3526727094@qq.com</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 武汉铁路职业技术学院三下乡团队 - 红色足迹 版权所有</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 图片查看器 -->
+    <div class="image-viewer" id="imageViewer">
+        <div class="viewer-content">
+            <span class="close-viewer" onclick="closeImageViewer()">&times;</span>
+            <img class="viewer-image" id="viewerImage" src="" alt="大图查看">
+        </div>
+    </div>
+    
+    <script>
+        // 移动端导航菜单切换
+        const mobileToggle = document.querySelector('.mobile-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // 导航栏滚动效果
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 关闭移动端菜单
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+        
+        // 详情展示功能
+        function showDetail(id) {
+            // 隐藏所有详情部分
+            hideAllDetails();
+            
+            // 显示目标详情部分
+            const detailSection = document.getElementById(id);
+            if (detailSection) {
+                detailSection.classList.add('active');
+                
+                // 滚动到详情部分
+                window.scrollTo({
+                    top: detailSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+                
+                // 隐藏其他主要部分
+                document.getElementById('counties').style.display = 'none';
+                document.getElementById('timeline').style.display = 'none';
+                document.getElementById('team').style.display = 'none';
+                document.getElementById('achievements').style.display = 'none';
+                document.querySelector('.footer').style.display = 'none';
+            }
+        }
+        
+        function hideAllDetails() {
+            // 隐藏所有详情部分
+            document.querySelectorAll('.detail-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // 显示主要部分
+            document.getElementById('counties').style.display = 'block';
+            document.getElementById('timeline').style.display = 'block';
+            document.getElementById('team').style.display = 'block';
+            document.getElementById('achievements').style.display = 'block';
+            document.querySelector('.footer').style.display = 'block';
+            
+            // 滚动到成果展示部分
+            window.scrollTo({
+                top: document.getElementById('achievements').offsetTop - 80,
+                behavior: 'smooth'
+            });
+        }
+        
+        // 图片查看器功能
+        function openImageViewer(imageUrl) {
+            const viewer = document.getElementById('imageViewer');
+            const viewerImage = document.getElementById('viewerImage');
+            
+            viewerImage.src = imageUrl;
+            viewer.classList.add('active');
+            
+            // 阻止页面滚动
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeImageViewer() {
+            const viewer = document.getElementById('imageViewer');
+            viewer.classList.remove('active');
+            
+            // 恢复页面滚动
+            document.body.style.overflow = 'auto';
+        }
+        
+        // 点击图片查看器外部关闭
+        document.getElementById('imageViewer').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('imageViewer')) {
+                closeImageViewer();
+            }
+        });
+        
+        // 初始化页面时隐藏所有详情部分
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.detail-section').forEach(section => {
+                section.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
